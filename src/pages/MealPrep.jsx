@@ -6,6 +6,7 @@ import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import PageHero from '../components/ui/PageHero'
 import SectionLabel from '../components/ui/SectionLabel'
+import PromoUltimoServicio from '../components/sections/PromoUltimoServicio'
 import { getComunas } from '../lib/publicApi'
 import { fmtCLP } from '../lib/flowConfig'
 
@@ -116,6 +117,8 @@ export default function MealPrep() {
             Agendar mi Meal Prep
           </button>
         </PageHero>
+
+        <PromoUltimoServicio />
 
         {/* ── En qué consiste ── */}
         <section className="section-padding bg-ivory" aria-labelledby="consiste-heading">
