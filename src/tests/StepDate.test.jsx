@@ -84,6 +84,38 @@ describe('StepDate', () => {
     expect(update).toHaveBeenCalledWith({ fecha_entrega: '2026-07-03', descuentoPct: 10 })
   })
 
+  describe('etiqueta "Último servicio del año"', () => {
+    const CUPO_23 = { id: 9, fecha: '2026-12-23T03:00:00.000Z', disponibles: 6, capacidad_maxima: 6, descuento: 10 }
+
+    it('se muestra en la tarjeta del 23/12 de Meal Prep, con su descuento', async () => {
+      getCupos.mockResolvedValue([CUPO_A, CUPO_23])
+      const { update } = renderStep({ data: { servicio: 'meal_prep', fecha_entrega: '' } })
+
+      // Una sola etiqueta: la fecha normal no la lleva.
+      expect(await screen.findAllByText('Último servicio del año')).toHaveLength(1)
+      expect(screen.getByText('-10%')).toBeInTheDocument()
+
+      fireEvent.click(screen.getByText('6 cupos').closest('button'))
+      expect(update).toHaveBeenCalledWith({ fecha_entrega: '2026-12-23', descuentoPct: 10 })
+    })
+
+    it('no se muestra en Cocinera a Domicilio aunque exista esa fecha', async () => {
+      getCupos.mockResolvedValue([CUPO_23])
+      renderStep({ data: { servicio: 'cocinera', fecha_entrega: '' } })
+
+      await screen.findByText('6 cupos')
+      expect(screen.queryByText('Último servicio del año')).not.toBeInTheDocument()
+    })
+
+    it('no se muestra si el 23/12 ya no tiene cupo', async () => {
+      getCupos.mockResolvedValue([{ ...CUPO_23, disponibles: 0 }])
+      renderStep({ data: { servicio: 'meal_prep', fecha_entrega: '' } })
+
+      await screen.findByText('Sin cupo')
+      expect(screen.queryByText('Último servicio del año')).not.toBeInTheDocument()
+    })
+  })
+
   it('una fecha llena no anuncia su descuento', async () => {
     getCupos.mockResolvedValue([CUPO_A, { ...CUPO_LLENO, descuento: 10 }])
     renderStep()

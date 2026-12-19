@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getCupos } from '../../lib/publicApi'
+import { PROMO_ULTIMO_SERVICIO as PROMO } from '../../data/promos'
 
 function fmtFechaLarga(fecha) {
   const d = new Date(String(fecha).slice(0, 10) + 'T00:00:00')
@@ -71,6 +72,8 @@ export default function StepDate({ data, update, onNext, onBack }) {
             const disabled = c.disponibles <= 0
             const selected = data.fecha_entrega === value
             const descuento = Number(c.descuento) || 0
+            // Etiqueta fija de la promoción de fin de año (sólo Meal Prep, sólo ese día).
+            const etiqueta = data.servicio === PROMO.servicio && value === PROMO.fecha && !disabled ? PROMO.etiqueta : ''
             const { dia, fecha } = fmtFechaLarga(c.fecha)
             return (
               <button
@@ -95,6 +98,11 @@ export default function StepDate({ data, update, onNext, onBack }) {
                 )}
                 <span className="block text-xs text-warm-gray capitalize">{dia}</span>
                 <span className="block text-sm font-semibold text-espresso capitalize">{fecha}</span>
+                {etiqueta && (
+                  <span className="block text-2xs font-bold uppercase tracking-wide text-terracotta mt-0.5">
+                    {etiqueta}
+                  </span>
+                )}
                 <span className={`block text-2xs mt-1 ${disabled ? 'text-warm-gray' : 'text-[#15803D]'}`}>
                   {disabled ? 'Sin cupo' : `${c.disponibles} cupos`}
                 </span>

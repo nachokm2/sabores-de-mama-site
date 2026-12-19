@@ -2,6 +2,7 @@ import SEOHead from '../components/seo/SEOHead'
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import Hero from '../components/sections/Hero'
+import PromoUltimoServicio from '../components/sections/PromoUltimoServicio'
 import Marquee from '../components/sections/Marquee'
 import ProductosDestacados from '../components/sections/ProductosDestacados'
 import Storytelling from '../components/sections/Storytelling'
@@ -35,6 +36,7 @@ export default function Home() {
 
       <main id="main-content">
         <Hero />
+        <PromoUltimoServicio />
         <Marquee />
         <ProductosDestacados />
         <Storytelling />
